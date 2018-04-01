@@ -2,8 +2,8 @@
 - [Intro](#intro)
 - [Variables](#variables)
 - [Your own endpoint](#your-own-endpoint)
-- [Payloads (Serializing)](#Payloads-Serializing)
-- [Model (Deserializing)](#Model-Deserializing)
+- [Payloads (Serializing)](#Payloads-(Serializing))
+- [Model (Deserializing)](#Model-(Deserializing))
 - [Steps](#Steps)
 
 ## Intro
