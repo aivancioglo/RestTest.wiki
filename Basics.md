@@ -10,10 +10,18 @@
 ## Simple HTTP request
 To make a simple request you can use ```Endpoint``` class:
 ```Java
+import com.github.aivancioglo.resttest.http.Endpoint;
+
+...
+
 new Endpoint().get("google.com");
 ```
 Or make a request statically using ```RestTest``` class:
 ```Java
+import com.github.aivancioglo.resttest.http.RestTest;
+
+...
+
 RestTest.get("google.com");
 ```
 **NOTE:** By default for each request is used ```http``` protocol. If you want to use other protocol, make a request using him:
@@ -90,7 +98,7 @@ import static com.github.aivancioglo.resttest.http.StatusCode.OK;
 
 Response response = get("google.com");
 
-response.assertThat(OK)
+response.assertThat(OK);
 ```
 Use JSON Schemas for validation of your response:
 ```Java
@@ -116,6 +124,9 @@ response.assertThat(OK, "yourSchema.json",
             path("This", is("Sparta")),
             body(containsString("Sparta")));
 ```
+
+**NOTE:** All failed assertions will be printed automatically. But if you want to print only first failure, call the method: `RestTest.enableLogOnlyFirstFailure()`.
+
 Possible verifiers:
 
 |Verifier|Class|Description|
@@ -129,5 +140,66 @@ Possible verifiers:
 |`headers`|Verifiers|_Verifies if response headers exist_|
 |`time`|Verifiers|_Verify the response time (in milliseconds)_|
 ## Logging
+Logging is helping to see your request and response details. Example:
+```Java
+import com.github.aivancioglo.resttest.http.RestTest.get;
+
+...
+
+get("google.com").log(); // same as .log(LogType.ALL)
+```
+Method `log()` will print your response and request. By default `LogType` equal to `ALL`, but you can log only request or only response. Example:
+```Java
+import com.github.aivancioglo.resttest.http.RestTest.get;
+
+import static com.github.aivancioglo.resttest.logger.LogType.REQUEST;
+import static com.github.aivancioglo.resttest.logger.LogType.RESPONSE;
+
+...
+
+get("google.com").log(REQUEST);
+get("google.com").log(RESPONSE);
+```
+You can also call the `log()` method after assertions:
+```Java
+response.assertThat(OK).log();
+```
+By default, your response and request will be printed if one of your assertions will fail. But you can disable it by calling the method `RestTest.disableLogIfFailed()`.
+
+If your test has many requests and you want to log all of them, just call the method `RestTest.enableLogAll()` at the beginning of your test method.
+
 ## Repeater
+This functionality allows running your test until passing. Example:
+```Java
+import static com.github.aivancioglo.resttest.http.RestTest.*;
+
+...
+
+perform()
+      .every(1, 500)     // 1 sec 500 mls
+      .timeout(1, 500)   // 1 sec 500 mls
+      .tries(5)          // max 5 tries
+      .until(() -> get("google.com").assertThat(OK));
+```
+**NOTE:** Methods `every(...)` and `timeout(...)` is overloaded. They also can receive only seconds.
+
+Almost all methods are optional. It means that you can run your test endlessly until it passed. Example:
+
+```Java
+import static com.github.aivancioglo.resttest.http.RestTest.*;
+
+...
+
+perform()
+    .until(() -> get("google.com").assertThat(OK));
+```
 ## RestTest Settings
+All possible settings of RestTest:
+
+Method|Class|Description
+:---|:---|:---:
+`enableLogAll`|RestTest|_Enable log of all your requests_
+`disableLogIfFailed`|RestTest|_Disable log of all failed requests_
+`enableLogOnlyFirstFailure`|RestTest|_Enable log only of first failure_
+`setConnectionTimeout`|RestTest|_Set connection timeout_
+`setSocketTimeout`|RestTest|_Set socket timeout_
