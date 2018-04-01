@@ -2,9 +2,9 @@
 - [Intro](#intro)
 - [Variables](#variables)
 - [Your own endpoint](#your-own-endpoint)
-- [Payloads (Serializing)](#Payloads-(Serializing))
-- [Model (Deserializing)](#Model-(Deserializing))
-- [Steps](#Steps)
+- [Payloads (Serializing)](#payloads-(serializing))
+- [Models (Deserializing)](#models-(deserializing))
+- [Steps](#steps)
 
 ## Intro
 Just imagine that you have a test scenario like here:
@@ -113,5 +113,5 @@ public class DataTest {
 
 ```
 ## Payloads (Serializing)
-## Model (Deserializing)
+## Models (Deserializing)
 ## Steps
