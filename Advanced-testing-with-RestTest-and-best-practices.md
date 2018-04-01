@@ -1,5 +1,5 @@
 ## Contents
-- [Intro](#Your own endpoint)
+- [Intro](#intro)
 - [Variables](#variables)
 - [Your own endpoint](#your-own-endpoint)
 - [Payloads (Serializing)](#Payloads (Serializing))
