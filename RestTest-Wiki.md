@@ -1,7 +1,7 @@
 _Read this wiki if you want to know, how to use the RestTest framework. Optimize your work!_
 ___
 ### Basics
-- [HTTP/HTTPS request](http://google.com)
+- [Simple HTTP request](http://google.com)
 - [Setters](http://google.com)
 - [Assert](http://google.com)
 - [Verifiers](http://google.com)
