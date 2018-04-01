@@ -8,7 +8,7 @@ ___
 - [Logging](http://google.com)
 - [Repeater](http://google.com)
 - [RestTest Settings](http://google.com)
-### Optimize tests
+### Advanced testing
 - [Your own endpoint](http://google.com)
 - [Payload (Serializing)](http://google.com)
 - [Model (Deserializing)](http://google.com)
