@@ -11,17 +11,15 @@
 To make a simple request you can use ```Endpoint``` class:
 ```Java
 import com.github.aivancioglo.resttest.http.Endpoint;
-
-...
-
+```
+```Java
 new Endpoint().get("google.com");
 ```
 Or make a request statically using ```RestTest``` class:
 ```Java
 import com.github.aivancioglo.resttest.http.RestTest;
-
-...
-
+```
+```Java
 RestTest.get("google.com");
 ```
 **NOTE:** By default for each request is used ```http``` protocol. If you want to use other protocol, make a request using him:
@@ -38,9 +36,8 @@ To save your response, create a variable of RestTest ```Response``` type.
 ```Java
 import com.github.aivancioglo.resttest.http.Response;
 import com.github.aivancioglo.resttest.http.RestTest.get;
-
-...
-
+```
+```Java
 Response response = get("google.com");
 ```
 ## Setters
@@ -53,8 +50,8 @@ import static io.restassured.http.ContentType.JSON;
 import static com.github.aivancioglo.resttest.setters.Setters.header;
 import static com.github.aivancioglo.resttest.setters.Setters.contentType;
 import static com.github.aivancioglo.resttest.setters.Setters.queryParam;
-...
-
+```
+```Java
 Response response = get("google.com",
             header("name", "value"),
             contentType(JSON),
@@ -93,9 +90,8 @@ import com.github.aivancioglo.resttest.http.Response;
 import com.github.aivancioglo.resttest.http.RestTest.get;
 
 import static com.github.aivancioglo.resttest.http.StatusCode.OK;
-
-...
-
+```
+```Java
 Response response = get("google.com");
 
 response.assertThat(OK);
@@ -116,8 +112,8 @@ import static com.github.aivancioglo.resttest.verifiers.Verifiers.path;
 import static com.github.aivancioglo.resttest.verifiers.Verifiers.body;
 import static org.hamcrest.Matchers.is;
 import static org.hamcrest.Matchers.containsString;
-...
-
+```
+```Java
 Response response = get("google.com");
 
 response.assertThat(OK, "yourSchema.json",
@@ -133,8 +129,8 @@ Possible verifiers:
 |:---|:---|:---:|
 |`statusCode`|Verifiers|_Verifies response status code_|
 |`jsonSchema`|Verifiers|_Verifies response body using JSON schema validation_|
-|`path`|_Verifiers|_Verifies response body path_|
-|`body`|_Verifiers|_Verifies response body_|
+|`path`|Verifiers|_Verifies response body path_|
+|`body`|Verifiers|_Verifies response body_|
 |`contentTypeIs`|Verifiers|_Verifies response body content type_|
 |`header`|Verifiers|_Verifies if response header exists_|
 |`headers`|Verifiers|_Verifies if response headers exist_|
@@ -143,9 +139,8 @@ Possible verifiers:
 Logging is helping to see your request and response details. Example:
 ```Java
 import com.github.aivancioglo.resttest.http.RestTest.get;
-
-...
-
+```
+```Java
 get("google.com").log(); // same as .log(LogType.ALL)
 ```
 Method `log()` will print your response and request. By default `LogType` equal to `ALL`, but you can log only request or only response. Example:
@@ -154,9 +149,8 @@ import com.github.aivancioglo.resttest.http.RestTest.get;
 
 import static com.github.aivancioglo.resttest.logger.LogType.REQUEST;
 import static com.github.aivancioglo.resttest.logger.LogType.RESPONSE;
-
-...
-
+```
+```Java
 get("google.com").log(REQUEST);
 get("google.com").log(RESPONSE);
 ```
@@ -172,9 +166,8 @@ If your test has many requests and you want to log all of them, just call the me
 This functionality allows running your test until passing. Example:
 ```Java
 import static com.github.aivancioglo.resttest.http.RestTest.*;
-
-...
-
+```
+```Java
 perform()
       .every(1, 500)     // 1 sec 500 mls
       .timeout(1, 500)   // 1 sec 500 mls
@@ -184,12 +177,7 @@ perform()
 **NOTE:** Methods `every(...)` and `timeout(...)` is overloaded. They also can receive only seconds.
 
 Almost all methods are optional. It means that you can run your test endlessly until it passed. Example:
-
 ```Java
-import static com.github.aivancioglo.resttest.http.RestTest.*;
-
-...
-
 perform()
     .until(() -> get("google.com").assertThat(OK));
 ```
