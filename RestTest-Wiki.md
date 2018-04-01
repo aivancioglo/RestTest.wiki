@@ -1,5 +1,5 @@
 _Read this wiki if you want to know, how to use the RestTest framework. Optimize your work!_
 ___
-##Documentation
+## Documentation
 - [Basics](https://github.com/aivancioglo/RestTest/wiki/Basics)
 - [Advanced testing with RestTest](https://github.com/aivancioglo/RestTest/wiki/Advanced-testing-with-RestTest)
