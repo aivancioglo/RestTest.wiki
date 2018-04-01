@@ -1,3 +1,12 @@
+## Contents
+- [Simple HTTP request](#simple-http-request)
+- [Setters](http://google.com)
+- [Assert](http://google.com)
+- [Verifiers](http://google.com)
+- [Logging](http://google.com)
+- [Repeater](http://google.com)
+- [RestTest Settings](http://google.com)
+
 ## Simple HTTP request
 To make a simple request you can use ```Endpoint``` class:
 ```Java
@@ -119,3 +128,4 @@ Possible verifiers:
 |`header`|Verifiers|_Verifies if response header exists_|
 |`headers`|Verifiers|_Verifies if response headers exist_|
 |`time`|Verifiers|_Verify the response time (in milliseconds)_|
+## Logging
