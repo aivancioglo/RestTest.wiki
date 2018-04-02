@@ -1,4 +1,4 @@
-### [↩ Main WIKI page](https://github.com/aivancioglo/RestTest/wiki/RestTest-Wiki)
+# [🔙](https://github.com/aivancioglo/RestTest/wiki/RestTest-Wiki)
 ## Contents
 - [Simple HTTP request](#simple-http-request)
 - [Setters](#setters)
@@ -192,3 +192,5 @@ Method|Class|Description
 `enableLogOnlyFirstFailure`|RestTest|_Enable log only of first failure_
 `setConnectionTimeout`|RestTest|_Set connection timeout_
 `setSocketTimeout`|RestTest|_Set socket timeout_
+
+# [🔙](https://github.com/aivancioglo/RestTest/wiki/RestTest-Wiki)
