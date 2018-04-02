@@ -1,4 +1,4 @@
-### [↩ Main WIKI page](https://github.com/aivancioglo/RestTest/wiki/RestTest-Wiki)
+# [🔙](https://github.com/aivancioglo/RestTest/wiki/RestTest-Wiki)
 ## Contents
 - [Intro](#intro)
 - [Variables](#variables)
@@ -270,3 +270,5 @@ public void unoptimizedRestTest() {
 }
 ```
 Great! Just compare with the beginning. Splendid difference!
+
+# [🔙](https://github.com/aivancioglo/RestTest/wiki/RestTest-Wiki)
