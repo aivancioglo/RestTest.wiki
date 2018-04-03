@@ -186,7 +186,7 @@ perform()
 All possible settings of RestTest should be setted in property file. Create `resttest.properties` in your `resources`. You can set the following properties:
 
 Property|Values|Default
----|---|:---:
+---|:---:|:---:
 `log_if_failed`|_true, false_|**true**
 `log_all`|_true, false_|**false**
 `log_only_first_failure`|_true, false_|**false**
