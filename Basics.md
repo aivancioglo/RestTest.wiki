@@ -183,14 +183,15 @@ perform()
     .until(() -> get("google.com").assertThat(OK));
 ```
 ## RestTest Settings
-All possible settings of RestTest:
+All possible settings of RestTest should be setted in property file. Create `resttest.properties` in your `resources`. You can set the following properties:
 
-Method|Class|Description
-:---|:---|:---:
-`enableLogAll`|RestTest|_Enable log of all your requests_
-`disableLogIfFailed`|RestTest|_Disable log of all failed requests_
-`enableLogOnlyFirstFailure`|RestTest|_Enable log only of first failure_
-`setConnectionTimeout`|RestTest|_Set connection timeout_
-`setSocketTimeout`|RestTest|_Set socket timeout_
-
+Property|Values|Default
+---|---|:---:
+`log_if_failed`|_true, false_|**true**
+`log_all`|_true, false_|**false**
+`log_only_first_failure`|_true, false_|**false**
+`use_relaxed_https_validation`|_true, false_|**true**
+`connection_timeout`|_(mls)_|**20000**
+`socket_timeout`|_(mls)_|**60000**
+`content_type`|_&#42;/*, text/plain, application/xml, etc..._|**application/json**
 # [🔙](https://github.com/aivancioglo/RestTest/wiki/RestTest-Wiki)
