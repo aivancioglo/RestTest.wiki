@@ -193,5 +193,5 @@ Property|Values|Default
 `use_relaxed_https_validation`|_true, false_|**true**
 `connection_timeout`|_(mls)_|**20000**
 `socket_timeout`|_(mls)_|**60000**
-`content_type`|_&#42;/*, text/plain, application/xml, etc..._|**application/json**
+`content_type`|_&#42;/*, text/plain, application/json", application/xml", application/x-www-form-urlencoded, etc..._|**application/json**
 # [🔙](https://github.com/aivancioglo/RestTest/wiki/RestTest-Wiki)
