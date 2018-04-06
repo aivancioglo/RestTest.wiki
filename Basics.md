@@ -6,33 +6,33 @@
 - [Verifiers](#verifiers)
 - [Logging](#logging)
 - [Repeater](#repeater)
-- [RestTest Settings](#resttest-settings)
+- [RestTest Properties](#resttest-properties)
 
 ## Simple HTTP request
-To make a simple request you can use ```Endpoint``` class:
+Execute a simple request using the `Endpoint` class:
 ```Java
 import com.github.aivancioglo.resttest.http.Endpoint;
 ```
 ```Java
 new Endpoint().get("google.com");
 ```
-Or make a request statically using ```RestTest``` class:
+Or make a static request using `RestTest` class:
 ```Java
 import com.github.aivancioglo.resttest.http.RestTest;
 ```
 ```Java
 RestTest.get("google.com");
 ```
-**NOTE:** By default for each request is used ```http``` protocol. If you want to use other protocol, make a request using him:
+**NOTE:** The `http` protocol is used by default for each request. If you want to use any other protocol, make a request using the desired one. For example, request with `https` protocol will look like:
 ```get("https://google.com")```.
-You can use other request methods like ```POST```, ```PATCH```, ```DELETE``` etc...
+You can use other request methods like `POST`, `PATCH`, `DELETE` etc.:
 ```Java
 post("test.com");
 patch("test.com");
 delete("test.com");
 ...
 ```
-To save your response, create a variable of RestTest ```Response``` type.
+You can save your response in a variable of RestTest `Response` data type.
 
 ```Java
 import com.github.aivancioglo.resttest.http.Response;
@@ -42,7 +42,7 @@ import com.github.aivancioglo.resttest.http.RestTest.get;
 Response response = get("google.com");
 ```
 ## Setters
-To make a more complicate request, use setters. Example:
+Use setters to make more complex requests. For example, you can adjust your request by setting headers, content type, query parameters or any RestTest setters to your request:
 ```Java
 import com.github.aivancioglo.resttest.http.Response;
 import com.github.aivancioglo.resttest.http.RestTest.get;
@@ -58,7 +58,7 @@ Response response = get("google.com",
             contentType(JSON),
             queryParam("key", "value"));
 ```
-Possible setters:
+RestTest setters:
 
 |Setter | Class | Description|
 |:---|:---|:---:|
@@ -72,20 +72,20 @@ Possible setters:
 |`host`|Setters|_Host of your request. It can override your previous host_|
 |`path`|Setters|_Path of your request. It can override your previous path_|
 |`port`|Setters|_Port of your request. It can override your previous port_|
-|`pathParam`|Setters|_Path parameters are used to improve readability of the request path_|
+|`pathParam`|Setters|_Path parameters are used to improve readability of the request path.Can be used multiple times_|
 |`multiPart`|Setters|_Use this to upload your multi-part value_|
 |`redirect`|Setters|_Setting redirection property_|
 |`accept`|Setters|_Specifies the accept header of the request_|
 |`urlEncodingEnabled`|Setters|_Defining if url encoding is enabled. By default_ `false`|
 |`basicAuth`|Setters|_HTTP basic authentication_|
 |`noAuth`|Setters|_Clearing all authentication settings_|
-|`consumerKey`|OAuth1|_Setting of OAuth 1.0 consumer key_|
-|`consumerSecret`|OAuth1|_Setting of OAuth 1.0 consumer secret_|
-|`token`|OAuth1|_Setting of OAuth 1.0 token_|
-|`tokenSecret`|OAuth1|_Setting of OAuth 1.0 token secret_|
-|`token`|OAuth2|_Setting of OAuth 2.0 token_|
+|`consumerKey`|OAuth1|_Setting consumer key for OAuth 1.0_|
+|`consumerSecret`|OAuth1|_Setting consumer secret for OAuth 1.0_|
+|`token`|OAuth1|_Setting token for OAuth 1.0_|
+|`tokenSecret`|OAuth1|_Setting token secret for OAuth 1.0_|
+|`token`|OAuth2|_Setting token for OAuth 2.0_|
 ## Assertions
-You can use asserts for your response using method ```assertThat(...)```:
+Assert your response data using `assertThat(...)` method:
 ```Java
 import com.github.aivancioglo.resttest.http.Response;
 import com.github.aivancioglo.resttest.http.RestTest.get;
@@ -97,13 +97,13 @@ Response response = get("google.com");
 
 response.assertThat(OK);
 ```
-Use JSON Schemas for validation of your response:
+Use JSON Schemas to validate your response:
 ```Java
 response.assertThat(OK, "resources/yourSchema.json")
 ```
-JSON schema validation is very powerful tool for testing. Read [more](https://spacetelescope.github.io/understanding-json-schema/) about JSON schema to understand all capabilities.
+JSON schema validation is very important part of API testing. Read [more](https://spacetelescope.github.io/understanding-json-schema/) about JSON schema to understand all capabilities.
 ## Verifiers
-Verifiers can be used for more flexible testing. Example:
+Use Verifiers for more flexible assertions and testing. Example of how verifiers are used:
 ```Java
 import com.github.aivancioglo.resttest.http.Response;
 import com.github.aivancioglo.resttest.http.RestTest.get;
@@ -122,29 +122,27 @@ response.assertThat(OK, "yourSchema.json",
             body(containsString("Sparta")));
 ```
 
-**NOTE:** All failed assertions will be printed automatically. But if you want to print only first failure, call the method: `RestTest.enableLogOnlyFirstFailure()`.
-
-Possible verifiers:
+RestTest verifiers:
 
 |Verifier|Class|Description|
 |:---|:---|:---:|
-|`statusCode`|Verifiers|_Verifies response status code_|
-|`jsonSchema`|Verifiers|_Verifies response body using JSON schema validation_|
-|`path`|Verifiers|_Verifies response body path_|
-|`body`|Verifiers|_Verifies response body_|
+|`statusCode`|Verifiers|_Verifies the status code of the response_|
+|`jsonSchema`|Verifiers|_Verifies the response body using JSON schema validation_|
+|`path`|Verifiers|_Verifies the response body path_|
+|`body`|Verifiers|_Verifies the response body_|
 |`contentTypeIs`|Verifiers|_Verifies response body content type_|
 |`header`|Verifiers|_Verifies if response header exists_|
 |`headers`|Verifiers|_Verifies if response headers exist_|
 |`time`|Verifiers|_Verify the response time (in milliseconds)_|
 ## Logging
-Logging is helping to see your request and response details. Example:
+Logging is helpful when you need to know the request and response details. Example:
 ```Java
 import com.github.aivancioglo.resttest.http.RestTest.get;
 ```
 ```Java
 get("google.com").log(); // same as .log(LogType.ALL)
 ```
-Method `log()` will print your response and request. By default `LogType` equal to `ALL`, but you can log only request or only response. Example:
+The `log()` method will print your response and request. By default `LogType` is equal to `ALL`, which means that all the request and response details will be printed. But, you can also log only request or only response details. Example:
 ```Java
 import com.github.aivancioglo.resttest.http.RestTest.get;
 
@@ -155,16 +153,14 @@ import static com.github.aivancioglo.resttest.logger.LogType.RESPONSE;
 get("google.com").log(REQUEST);
 get("google.com").log(RESPONSE);
 ```
-You can also call the `log()` method after assertions:
+The `log()` method can be called after assertions:
 ```Java
 response.assertThat(OK).log();
 ```
-By default, your response and request will be printed if one of your assertions will fail. But you can disable it by calling the method `RestTest.disableLogIfFailed()`.
-
-If your test has many requests and you want to log all of them, just call the method `RestTest.enableLogAll()` at the beginning of your test method.
+By default, your response and request will be printed if one of the assertions fail. This can be changed in the RestTest [property file](https://github.com/aivancioglo/RestTest/wiki/Basics#resttest-properties).
 
 ## Repeater
-This functionality allows running your test until passing. Example:
+The Repeater functionality will rerun your failed test until it is passed. Example:
 ```Java
 import static com.github.aivancioglo.resttest.http.RestTest.*;
 ```
@@ -175,18 +171,20 @@ perform()
       .tries(5)          // max 5 tries
       .until(() -> get("google.com").assertThat(OK));
 ```
-**NOTE:** Methods `every(...)` and `timeout(...)` is overloaded. They also can receive only seconds.
+**NOTE:** Methods `every(...)` and `timeout(...)` are overloaded and receive values only in seconds. Almost all of the repeater methods are optional.
 
-Almost all methods are optional. It means that you can run your test endlessly until it passed. Example:
+Example:
 ```Java
 perform()
     .until(() -> get("google.com").assertThat(OK));
 ```
-## RestTest Settings
+## RestTest Properties
 All possible settings of RestTest should be setted in property file. Create `resttest.properties` in your `resources`. You can set the following properties:
 
+RestTest properties:
+
 Property|Type|Default|Description
----|:---:|:---:|---|
+---|:---:|:---:|:---:|
 `log_if_failed`|_boolean_|**true**|_Log response/request if any assert is failed_
 `log_all`|_boolean_|**false**|_Log all responses/requests even everything is passed_
 `soft_assertions`|_boolean_|**false**|_`false` - test execution will stop on first failure, `true` - all asserts will be executed_
