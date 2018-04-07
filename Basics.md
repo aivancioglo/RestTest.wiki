@@ -1,8 +1,9 @@
-# [🔙](https://github.com/aivancioglo/RestTest/wiki/RestTest-Wiki)
+_Read this after [getting started guide]()._
+
 ## Contents
 - [Simple HTTP request](#simple-http-request)
 - [Setters](#setters)
-- [Assertios](#assertions)
+- [Assertions](#assertions)
 - [Verifiers](#verifiers)
 - [Logging](#logging)
 - [Repeater](#repeater)
@@ -192,4 +193,3 @@ Property|Type|Default|Description
 `connection_timeout`|_integer_|**20000**|_Connection timeout in mls_
 `socket_timeout`|_integer_|**60000**|_Socket timeout in mls_
 `content_type`|_string_|**application/json**|_Default content type of all your requests. Example: text/plain, application/xml, etc..._
-# [🔙](https://github.com/aivancioglo/RestTest/wiki/RestTest-Wiki)
