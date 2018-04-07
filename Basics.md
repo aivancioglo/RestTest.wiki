@@ -182,8 +182,6 @@ perform()
 ## RestTest Properties
 All possible settings of RestTest should be setted in property file. Create `resttest.properties` in your `resources`. You can set the following properties:
 
-RestTest properties:
-
 Property|Type|Default|Description
 ---|:---:|:---:|:---:|
 `log_if_failed`|_boolean_|**true**|_Log response/request if any assert is failed_
