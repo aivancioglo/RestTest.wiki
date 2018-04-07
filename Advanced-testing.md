@@ -1,4 +1,5 @@
-# [🔙](https://github.com/aivancioglo/RestTest/wiki/RestTest-Wiki)
+_This page will help you to optimize your testing. But before be sure that you have read the [basics](https://github.com/aivancioglo/RestTest/wiki/Basics)._
+
 ## Contents
 - [Intro](#intro)
 - [Variables](#variables)
@@ -270,5 +271,3 @@ public void unoptimizedRestTest() {
 }
 ```
 Great! Just compare with the beginning. Splendid difference!
-
-# [🔙](https://github.com/aivancioglo/RestTest/wiki/RestTest-Wiki)
