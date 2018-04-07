@@ -1,4 +1,4 @@
-_Read this after [getting started guide]()._
+_Read this after [getting started guide](https://github.com/aivancioglo/RestTest/wiki/Getting-started)._
 
 ## Contents
 - [Simple HTTP request](#simple-http-request)
