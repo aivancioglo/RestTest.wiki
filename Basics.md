@@ -186,7 +186,7 @@ Property|Type|Default|Description
 ---|:---:|:---:|:---:|
 `log_if_failed`|_boolean_|**true**|_Log response/request if any assert is failed_
 `log_all`|_boolean_|**false**|_Log all responses/requests even everything is passed_
-`soft_assertions`|_boolean_|**false**|_`false` - test execution will stop on first failure, `true` - all asserts will be executed_
+`soft_assertions`|_boolean_|**false**|_`true` - test execution will stop on first failure, `true` - all asserts will be executed_
 `use_relaxed_https_validation`|_boolean_|**true**|_SSL sertificat validation_
 `connection_timeout`|_integer_|**20000**|_Connection timeout in mls_
 `socket_timeout`|_integer_|**60000**|_Socket timeout in mls_
