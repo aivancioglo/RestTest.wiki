@@ -67,6 +67,7 @@ RestTest setters:
 |`queryParam`|Setters|_Query parameter that will be sent with the request_|
 |`formParam`|Setters|_Form parameter that will be sent with the request_|
 |`contentType`|Setters|_Content type of your request_|
+|`cookie`|Setters|_Cookie that will be sent with the request_|
 |`header`|Setters|_Header that will be sent with the request_|
 |`body`|Setters|_Body that will be sent with the request_|
 |`protocol`|Setters|_Protocol of your request. It can override your previous protocol_|
@@ -79,6 +80,8 @@ RestTest setters:
 |`accept`|Setters|_Specifies the accept header of the request_|
 |`urlEncodingEnabled`|Setters|_Defining if url encoding is enabled. By default_ `false`|
 |`basicAuth`|Setters|_HTTP basic authentication_|
+|`oauth1`|Setters|_Setting all OAuth 1.0 authentication settings._|
+|`oauth2`|Setters|_Setting all OAuth 2.0 authentication settings._|
 |`noAuth`|Setters|_Clearing all authentication settings_|
 |`consumerKey`|OAuth1|_Setting consumer key for OAuth 1.0_|
 |`consumerSecret`|OAuth1|_Setting consumer secret for OAuth 1.0_|
@@ -132,6 +135,7 @@ RestTest verifiers:
 |`path`|Verifiers|_Verifies the response body path_|
 |`body`|Verifiers|_Verifies the response body_|
 |`contentTypeIs`|Verifiers|_Verifies response body content type_|
+|`cookie`|Setters|__Verifies your response cookie_|
 |`header`|Verifiers|_Verifies if response header exists_|
 |`headers`|Verifiers|_Verifies if response headers exist_|
 |`time`|Verifiers|_Verify the response time (in milliseconds)_|
