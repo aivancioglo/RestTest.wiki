@@ -135,7 +135,7 @@ RestTest verifiers:
 |`path`|Verifiers|_Verifies the response body path_|
 |`body`|Verifiers|_Verifies the response body_|
 |`contentTypeIs`|Verifiers|_Verifies response body content type_|
-|`cookie`|Setters|__Verifies your response cookie_|
+|`cookie`|Setters|_Verifies your response cookie_|
 |`header`|Verifiers|_Verifies if response header exists_|
 |`headers`|Verifiers|_Verifies if response headers exist_|
 |`time`|Verifiers|_Verify the response time (in milliseconds)_|
@@ -188,10 +188,14 @@ All possible settings of RestTest should be setted in property file. Create `res
 
 Property|Type|Default|Description
 ---|:---:|:---:|:---:|
-`log_if_failed`|_boolean_|**true**|_Log response/request if any assert is failed_
-`log_all`|_boolean_|**false**|_Log all responses/requests even everything is passed_
-`soft_assertions`|_boolean_|**false**|_`false` - test execution will stop on first failure, `true` - all asserts will be executed_
-`use_relaxed_https_validation`|_boolean_|**true**|_SSL sertificat validation_
-`connection_timeout`|_integer_|**20000**|_Connection timeout in mls_
-`socket_timeout`|_integer_|**60000**|_Socket timeout in mls_
-`content_type`|_string_|**application/json**|_Default content type of all your requests. Example: text/plain, application/xml, etc..._
+|`log_if_failed`|_boolean_|**true**|_Log response/request if any assert is failed_|
+|`log_all`|_boolean_|**false**|_Log all responses/requests even everything is passed_|
+|`soft_assertions`|_boolean_|**false**|_`false` - test execution will stop on first failure, `true` - all asserts will be executed_|
+|`use_relaxed_https_validation`|_boolean_|**true**|_SSL sertificat validation_|
+|`connection_timeout`|_integer_|**20000**|_Connection timeout in mls_|
+|`socket_timeout`|_integer_|**60000**|_Socket timeout in mls_|
+|`content_type`|_string_|**application/json**|_Default content type of all your requests. Example: text/plain, application/xml, etc..._|
+|`protocol`|_string_|**http**|_Default protocol for all requests_|
+|`host`|_string_|(none)|_Default host for all requests_|
+|`decoder_charset`|_string_|(none)|_Specifying the default charset of the content in the response that's assumed if no charset is explicitly specified in the response_|
+|`encoder_charset`|_string_|(none)|_Specifying the default charset for the body/content in your request_|
