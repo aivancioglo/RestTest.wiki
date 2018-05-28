@@ -171,18 +171,26 @@ The Repeater functionality will rerun your failed test until it is passed. Examp
 import static com.github.aivancioglo.resttest.http.RestTest.*;
 ```
 ```Java
-perform()
-      .every(1, 500)     // 1 sec 500 mls
-      .timeout(1, 500)   // 1 sec 500 mls
-      .tries(5)          // max 5 tries
+repeat()
+      .timeout(5)   // 5 sec
+      .every(2.5)   // 2 sec 500 mls
+      .tries(10)    // max 10 tries
       .until(() -> get("google.com").assertThat(OK));
+
+// same as:
+
+repeat(5, 2.5, 10, () -> get("google.com").assertThat(OK));
 ```
 **NOTE:** Methods `every(...)` and `timeout(...)` are overloaded and receive values only in seconds. Almost all of the repeater methods are optional.
 
 Example:
 ```Java
-perform()
+repeat()
     .until(() -> get("google.com").assertThat(OK));
+
+// same as:
+
+repeat(() -> get("google.com").assertThat(OK));
 ```
 ## RestTest Properties
 All possible settings of RestTest should be setted in property file. Create `resttest.properties` in your `resources`. You can set the following properties:
