@@ -65,6 +65,7 @@ RestTest setters:
 |:---|:---|:---:|
 |`param`|Setters|_Parameter that will be sent with the request_|
 |`queryParam`|Setters|_Query parameter that will be sent with the request_|
+|`jsonParam`|Setters|_Json parameter that will be sent with the request as body parameter_|
 |`formParam`|Setters|_Form parameter that will be sent with the request_|
 |`contentType`|Setters|_Content type of your request_|
 |`cookie`|Setters|_Cookie that will be sent with the request_|
