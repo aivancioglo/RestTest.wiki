@@ -89,6 +89,9 @@ RestTest setters:
 |`token`|OAuth1|_Setting token for OAuth 1.0_|
 |`tokenSecret`|OAuth1|_Setting token secret for OAuth 1.0_|
 |`token`|OAuth2|_Setting token for OAuth 2.0_|
+|`baseUri`|Setters|_Set baseUri of request_|
+|`parser`|Setters|_Register a content-type to be parsed using a predefined parser_|
+|`defaultParser`|Setters|_Register a default predefined parser that will be used if no other parser (registered or pre-defined) matches the response content-type_|
 ## Assertions
 Assert your response data using `assertThat(...)` method:
 ```Java
@@ -208,3 +211,4 @@ Property|Type|Default|Description
 |`host`|_string_|(none)|_Default host for all requests_|
 |`decoder_charset`|_string_|(none)|_Specifying the default charset of the content in the response that's assumed if no charset is explicitly specified in the response_|
 |`encoder_charset`|_string_|(none)|_Specifying the default charset for the body/content in your request_|
+|`baseUri`|_string_|(none)|_Default baseUri for all requests_|
