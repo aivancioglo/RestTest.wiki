@@ -6,13 +6,13 @@ For Maven users:
 <dependency>
     <groupId>com.github.aivancioglo</groupId>
     <artifactId>resttest-java</artifactId>
-    <version>1.3.0</version>
+    <version>1.4.0</version>
 </dependency>
 ``` 
 
 For Gradle users:
 ```
-compile group: 'com.github.aivancioglo', name: 'resttest-java', version: '1.3.0'
+compile group: 'com.github.aivancioglo', name: 'resttest-java', version: '1.4.0'
 ```
 
 ## Properties
